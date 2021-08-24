@@ -45,7 +45,8 @@ In the Step event, we merely need to call `lhc_move(xVel, yVel)` to move and run
 // Get keyboard input for left/right movement.
 xVel = (keyboard_check(vk_right) - keyboard_check(vk_left)) * 2.2;
 
-// These two lines handle jumping and gravity. Don't pay too much attention to them, this isn't the point of the example!
+// These two lines handle jumping and gravity.
+// Don't pay too much attention to them, this isn't the point of the example!
 onGround = place_meeting(x, y + 2, obj_solid);
 yVel =+ (onGround * keyboard_check(vk_up) * 7) - 0.5;
 
@@ -59,6 +60,18 @@ Open `Room1` (you may set your room size to whatever you please, but I chose 256
 
 Hit the Run (F5) button to run the game, and use the arrow keys to make our player object run around. Congrats, you've set up basic collisions! Let's try something a little more funky to spice things up.
 
-The LHC provides a few basic collision behaviors (currently only one type is implemented, but more are planned) for quick implementation of simple behaviors. Let's use one to try out multiple collisions.
+The LHC provides a few basic collision behaviors (currently only one type is implemented, but more are planned) for quick implementation of simple behaviors. Let's use one to try out multiple collisions: `lhc_behavior_push_horizontal`.
 
 First, let's create a new object. Name it `obj_pushblock` and set its parent to `obj_solid`. Assign it a 16x16 sprite, and place it on the floor in `Room1` to the side of `obj_player`.
+
+Back in `obj_player`'s Create event, add the following block of code **above** the collision event for `obj_solid`. I'll explain why it needs to be above the `obj_solid` collision event later.
+
+```gml
+lhc_add(obj_pushblock, lhc_behavior_push_horizontal);
+```
+
+Build the game again, and walk into the pushblock. Unlike most things I program, it does exactly as we'd expect! ...aside from it being able to be pushed into walls, but we'll save that for another day.
+
+Now let's try something slightly different to illustrate an important concept of the LHC. Move the line we just added to be **after** the collision event for `obj_solid`, build the game, and try to push the pushblock again.
+
+Why can't we push the block anymore? The LHC has built-in **collision event priority**. Collision events that are defined first run first. When we put the collision with `obj_pushblock` first, we push it before we 
