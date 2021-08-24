@@ -1,3 +1,5 @@
+TODO: Images
+
 So, you just want to get rolling with some quick and easy pixel-perfect collisions? This Quick Start guide will walk you through setting up basic collisions for a player object.
 
 Create a new GameMaker Studio 2.3 project file and create two new objects. We'll name the first `obj_solid` and assign it a 16x16 sprite with the origin set to "Top Left." This will be our example collision object. We'll name the second `obj_player` and give it an 8x28 sprite with the origin set to "Bottom Centre."
@@ -35,7 +37,7 @@ lhc_add(obj_solid, function() {
 });
 ```
 
-`lhc_collision_*` functions return the direction of the current collision - up, down, left, right, horizontal (left OR right), and vertical (up OR down). `lhc_stop_*` functions will stop movement for this step at the point of collision. They do NOT reset your x/yVel variables, as those are not controlled by the LHC; take care to handle them as necessary. Here, we set them to 0 when we're colliding in their direction to stop the player from "sticking" to the colliding `obj_solid`.
+`lhc_collision_*` functions return the direction of the current collision - up, down, left, right, horizontal (left OR right), and vertical (up OR down). `lhc_stop_*` functions will stop movement for the current step at the point of collision. They do NOT reset your x/yVel variables, as those are not controlled by the LHC; take care to handle them manually as necessary. (Here, we set them to 0 when we're colliding in their direction to stop the player from "sticking" to the colliding `obj_solid`.) These functions are **collision-event only** and will result in undefined behavior if called outside of an LHC collision event. `lhc_colliding()` is another collision-event only function that returns the colliding instance.
 
 In the Step event, we merely need to call `lhc_move(xVel, yVel)` to move and run our collision events! Add the following code to the Step event:
 
@@ -74,4 +76,6 @@ Build the game again, and walk into the pushblock. Unlike most things I program,
 
 Now let's try something slightly different to illustrate an important concept of the LHC. Move the line we just added to be **after** the collision event for `obj_solid`, build the game, and try to push the pushblock again.
 
-Why can't we push the block anymore? The LHC has built-in **collision event priority**. Collision events that are defined first run first. When we put the collision with `obj_pushblock` first, we push it before we 
+Why can't we push the block anymore? Because the LHC has built-in **collision event priority**. Collision events are evaluated in the order they are defined. When we put the collision with `obj_pushblock` first, we check and run its collision (pushing) before we check and run the collision with its parent, `obj_solid` (stopping the player). Since we inverted that, we stop movement before we can check to push the pushblock!
+
+Armed with this knowledge, you should be set for basic use of the LHC and have a good starting point for understanding the rest of the collision functions.
