@@ -102,7 +102,7 @@ lhc_init();
 
 lhc_create_interface("ISolid");
 
-lhc_create_interface("IPushableH")
+lhc_create_interface("IPushableH");
 
 lhc_assign_interface("ISolid", obj_solid, obj_pushblock);
 
