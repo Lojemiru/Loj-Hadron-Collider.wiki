@@ -13,6 +13,9 @@ lhc_behavior_push();
 **Returns:** N/A
 
 **Example:**
+```gml
+lhc_add("IPushable", lhc_behavior_push);
+```
 
 ---
 
@@ -26,6 +29,11 @@ lhc_behavior_push_horizontal();
 ```
 **Returns:** N/A
 
+**Example:**
+```gml
+lhc_add("IPushableH", lhc_behavior_push_horizontal);
+```
+
 ---
 
 # lhc_behavior_push_vertical
@@ -38,6 +46,11 @@ lhc_behavior_push_vertical();
 ```
 **Returns:** N/A
 
+**Example:**
+```gml
+lhc_add("IPushableV", lhc_behavior_push_vertical);
+```
+
 ---
 
 # lhc_behavior_stop_on_axis
@@ -49,3 +62,8 @@ Stops calling instance on the axis of collision. Does NOT manage x/y velocity va
 lhc_behavior_stop_on_axis();
 ```
 **Returns:** N/A
+
+**Example:**
+```gml
+lhc_add("ISolid", lhc_behavior_stop_on_axis);
+```
