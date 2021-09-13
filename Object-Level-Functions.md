@@ -1,4 +1,12 @@
-If you're not already familiar with the [Interface system](https://github.com/Lojemiru/Loj-Hadron-Collider/wiki/Interfaces), I highly recommend you read its page first as Interfaces are necessary to use collision events.
+If you're not already familiar with the [Interface system](https://github.com/Lojemiru/Loj-Hadron-Collider/wiki/Interfaces), I highly recommend you read its page first as Interfaces are necessary to use the rest of the Loj Hadron Collider, and most of these functions.
+
+Once you've defined an Interface to collide with, your main toolset for setting up objects and defining collision events will be [lhc_activate](https://github.com/Lojemiru/Loj-Hadron-Collider/wiki/Object-Level-Functions#lhc_activate), [lhc_add](https://github.com/Lojemiru/Loj-Hadron-Collider/wiki/Object-Level-Functions#lhc_add), [lhc_inherit_interface](https://github.com/Lojemiru/Loj-Hadron-Collider/wiki/Object-Level-Functions#lhc_inherit_interface), [lhc_cleanup](https://github.com/Lojemiru/Loj-Hadron-Collider/wiki/Object-Level-Functions#lhc_cleanup), and [lhc_move](https://github.com/Lojemiru/Loj-Hadron-Collider/wiki/Object-Level-Functions#lhc_move).
+
+```diff
+- FAILURE TO USE lhc_cleanup() WILL RESULT IN MEMORY LEAKS -
+```
+
+Also provided are getters, setters, and adders for the Loj Hadron Collider's subpixel buffering system. Because the Loj Hadron Collider only moves in whole pixels, it stores any subpixel value passed into it to add on to subsequent movement when it can get a whole unit out of the subpixel buffer. You may want to draw offset at this position if you're upscaling the application surface, or may want to reset these when hitting certain objects for movement consistency.
 
 ---
 
@@ -18,7 +26,7 @@ lhc_activate();
 
 Adds a collision event set to trigger on collisions with a given Interface.
 
-The order that you define collisions using subsequent `lhc_add` calls will determine collision priority/order; the Loj Hadron Collider will check for and execute collisions in the order that you define them, from first to last.
+The order that you define collisions using subsequent [lhc_add](https://github.com/Lojemiru/Loj-Hadron-Collider/wiki/Object-Level-Functions#lhc_add) calls will determine collision priority/order; the Loj Hadron Collider will check for and execute collisions in the order that you define them, from first to last.
 
 **Syntax:**
 ```gml
@@ -126,7 +134,7 @@ lhc_get_offset_y();
 
 # lhc_inherit_interface
 
-Inherits the function names of the given Interface. If you define function names for an Interface with `lhc_create_interface`, you should use this in the Create event of all objects assigned to that Interface to ensure compliance with expected function names.
+Inherits the function names of the given Interface. If you define function names for an Interface with [lhc_create_interface](https://github.com/Lojemiru/Loj-Hadron-Collider/wiki/Interfaces#lhc_create_interface), you should use this in the Create event of all objects assigned to that Interface to ensure compliance with expected function names.
 
 **Syntax:**
 ```gml
