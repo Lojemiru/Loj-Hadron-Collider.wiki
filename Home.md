@@ -8,7 +8,7 @@ Otherwise, the rest of the wiki is listed here in recommended reading order. The
 System functions are generally for setup and configuration. You should read this page before you do anything else with the Loj Hadron Collider.
 
 ## [Interfaces](https://github.com/Lojemiru/Loj-Hadron-Collider/wiki/Interfaces)
-The core of the Loj Hadron Collider, Interfaces allow for robust assignment of both collision checks and collision API. You must define some interfaces and assign them to some objects before any other part of the Loj Hadron Collider will be of use to you.
+The core of the Loj Hadron Collider, Interfaces allow for robust assignment of both collision checks and collision API. You must define some interfaces and assign them to objects before any other part of the Loj Hadron Collider will be of use to you.
 
 ## [Object Level Functions](https://github.com/Lojemiru/Loj-Hadron-Collider/wiki/Object-Level-Functions)
 Object-level functions are what you'll be using most in object events such as Create and Step. This is where you activate the Loj Hadron Collider for objects, assign collisions, and move your objects.
