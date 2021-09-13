@@ -80,7 +80,7 @@ lhc_move(xVel, yVel);
 I've added some additional code here to actually give our player the ability to run and jump. You don't need to pay too much attention to it; your input code can be anything you like so long as you feed the x and y velocities into the LHC with `lhc_move(xVel, yVel)`.
 
 ```diff
-- IMPORTANT: You should always call lhc_cleanup() in the Cleanup event of all LHC-enabled objects to prevent memory leaks!-
+- IMPORTANT: You should always call lhc_cleanup() in the Cleanup event of all LHC-enabled objects to prevent memory leaks! -
 ```
 
 Due to GameMaker limitations, I am forced to use a `ds_list` internally. This must be removed on cleanup or it **will** produce a memory leak.
