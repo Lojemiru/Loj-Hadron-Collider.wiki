@@ -1,3 +1,5 @@
+Collision Event functions provide a robust toolset for behavior on collisions, allowing for simple detection of collision variables and easily controllable stopping behavior.
+
 These functions are only for use in collision event functions. They will result in undefined behavior if called outside of a collision event!
 
 ---
