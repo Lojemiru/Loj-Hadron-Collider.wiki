@@ -18,6 +18,8 @@ lhc_activate();
 
 Adds a collision event set to trigger on collisions with a given Interface.
 
+The order that you define collisions using subsequent `lhc_add` calls will determine collision priority/order; the Loj Hadron Collider will check for and execute collisions in the order that you define them, from first to last.
+
 **Syntax:**
 ```gml
 lhc_add(interface, function);
