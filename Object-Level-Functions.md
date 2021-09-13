@@ -76,3 +76,9 @@ lhc_move(xVel, yVel, [line = false], [precise = false]);
 | yVel | Real | The y-axis velocity, in pixels, to move this step. |
 | [line] | Bool | Optional. Whether or not to use a single-pixel raycast for the initial collision check. |
 | [precise] | Bool | Optional. Whether or not to use precise hitboxes for the initial collision check. |
+
+---
+
+# lhc_remove
+
+Removes a previously set collision 
