@@ -56,6 +56,38 @@ lhc_add("ISolid", function() {
 
 ---
 
+# lhc_add_offset_x
+
+Adds to the current subpixel x-axis offset.
+
+**Syntax:**
+```gml
+lhc_add_offset_x(x);
+```
+**Returns:** N/A
+
+| Argument | Type | Description |
+| :--- | :---| :--- |
+| x | Real | The value to add to the subpixel x-axis offset. |
+
+---
+
+# lhc_add_offset_y
+
+Adds to the current subpixel y-axis offset.
+
+**Syntax:**
+```gml
+lhc_add_offset_y(y);
+```
+**Returns:** N/A
+
+| Argument | Type | Description |
+| :--- | :---| :--- |
+| y | Real | The value to add to the subpixel y-axis offset. |
+
+---
+
 # lhc_cleanup
 
 Cleans up memory reserved by the Loj Hadron Collider for the calling Instance. Should be used in the Cleanup event; failing to do so **will** result in memory leaks.
@@ -64,7 +96,31 @@ Cleans up memory reserved by the Loj Hadron Collider for the calling Instance. S
 ```gml
 lhc_cleanup();
 ```
-Returns: N/A
+**Returns:** N/A
+
+---
+
+# lhc_get_offset_x
+
+Gets the current subpixel x-axis offset.
+
+**Syntax:**
+```gml
+lhc_get_offset_x();
+```
+**Returns:** Real
+
+---
+
+# lhc_get_offset_y
+
+Gets the current subpixel y-axis offset.
+
+**Syntax:**
+```gml
+lhc_get_offset_y();
+```
+**Returns:** Real
 
 ---
 
@@ -76,7 +132,7 @@ Inherits the function names of the given Interface. If you define function names
 ```gml
 lhc_inherit_interface(interface);
 ```
-Returns: N/A
+**Returns:** N/A
 
 | Argument | Type | Description |
 | :--- | :---| :--- |
@@ -145,3 +201,35 @@ Returns: N/A
 ```gml
 lhc_replace("ISolid", lhc_behavior_push);
 ```
+
+---
+
+# lhc_set_offset_x
+
+Sets the current subpixel x-axis offset.
+
+**Syntax:**
+```gml
+lhc_set_offset_x(x);
+```
+**Returns:** N/A
+
+| Argument | Type | Description |
+| :--- | :---| :--- |
+| x | Real | The value to set the subpixel x-axis offset to. |
+
+---
+
+# lhc_set_offset_y
+
+Sets the current subpixel y-axis offset.
+
+**Syntax:**
+```gml
+lhc_set_offset_y(y);
+```
+**Returns:** N/A
+
+| Argument | Type | Description |
+| :--- | :---| :--- |
+| y | Real | The value to set the subpixel y-axis offset to. |
