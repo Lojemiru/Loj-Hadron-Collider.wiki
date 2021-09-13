@@ -31,6 +31,8 @@ lhc_add(interface, function);
 
 **Example:**
 ```gml
+lhc_activate();
+
 lhc_add("ISolid", function() {
     // Check for horizontal collision.
     if (lhc_collision_horizontal()) {
@@ -97,6 +99,13 @@ lhc_move(xVel, yVel, [line = false], [precise = false]);
 | [line] | Bool | Optional. Whether or not to use a single-pixel raycast for the initial collision check. |
 | [precise] | Bool | Optional. Whether or not to use precise hitboxes for the initial collision check. |
 
+**Example:**
+```gml
+xVel = 5;
+yVel = -2;
+
+lhc_move(xVel, yVel);
+```
 ---
 
 # lhc_remove
@@ -129,3 +138,8 @@ Returns: N/A
 | :--- | :---| :--- |
 | interface | String | The Interface to target. |
 | function | Method Variable | The function to run on collision. |
+
+**Example:**
+```gml
+lhc_replace("ISolid", lhc_behavior_push);
+```
