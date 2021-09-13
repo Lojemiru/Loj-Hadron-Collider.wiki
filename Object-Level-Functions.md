@@ -66,7 +66,7 @@ Returns: N/A
 
 # lhc_inherit_interface
 
-Inherits the function names of the given Interface.
+Inherits the function names of the given Interface. If you define function names for an Interface with `lhc_create_interface`, you should use this in the Create event of all objects assigned to that Interface to ensure compliance with expected function names.
 
 **Syntax:**
 ```gml
