@@ -12,6 +12,43 @@ lhc_activate();
 **Returns:** N/A
 
 ---
+# lhc_add
+
+Adds a collision event set to trigger on collisions with a given Interface.
+
+**Syntax:**
+```gml
+lhc_add(interface, function);
+```
+**Returns:** N/A
+
+| Argument | Type | Description |
+| :--- | :---| :--- |
+| interface | String | The interface to target. |
+| function | Method Variable | The function to run on collision. |
+
+**Example:**
+```gml
+lhc_add("ISolid", function() {
+    // Check for horizontal collision.
+    if (lhc_collision_horizontal()) {
+        // Stop further x-axis movement this step...
+        lhc_stop_x();
+        // AND stop our x velocity.
+        xVel = 0;
+    }
+
+    // Check for vertical collision.
+    if (lhc_collision_vertical()) {
+        // Stop further y-axis movement this step...
+        lhc_stop_y();
+        // AND stop our y velocity.
+        yVel = 0;
+    }
+});
+```
+
+---
 # lhc_cleanup
 
 Cleans up memory reserved by the Loj Hadron Collider for the calling instance. Should be used in the Cleanup event; failing to do so **will** result in memory leaks.
