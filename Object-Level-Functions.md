@@ -1,6 +1,7 @@
 If you're not already familiar with the [Interface system](https://github.com/Lojemiru/Loj-Hadron-Collider/wiki/Interfaces), I highly recommend you read its page first as Interfaces are necessary to use collision events.
 
 ---
+
 # lhc_activate
 
 Activates the Loj Hadron Collider system for the calling instance. Should be used in a Create event.
@@ -12,6 +13,7 @@ lhc_activate();
 **Returns:** N/A
 
 ---
+
 # lhc_add
 
 Adds a collision event set to trigger on collisions with a given Interface.
@@ -49,9 +51,10 @@ lhc_add("ISolid", function() {
 ```
 
 ---
+
 # lhc_cleanup
 
-Cleans up memory reserved by the Loj Hadron Collider for the calling instance. Should be used in the Cleanup event; failing to do so **will** result in memory leaks.
+Cleans up memory reserved by the Loj Hadron Collider for the calling Instance. Should be used in the Cleanup event; failing to do so **will** result in memory leaks.
 
 **Syntax:**
 ```gml
@@ -60,6 +63,23 @@ lhc_cleanup();
 Returns: N/A
 
 ---
+
+# lhc_inherit_interface
+
+Inherits the function names of the given Interface.
+
+**Syntax:**
+```gml
+lhc_inherit_interface(interface);
+```
+Returns: N/A
+
+| Argument | Type | Description |
+| :--- | :---| :--- |
+| interface | String | The name of the Interface to inherit from. |
+
+---
+
 # lhc_move
 
 Performs pixel-perfect movement and Interface-based collision for the calling instance. Should generally be used at the end of a Step event or in an End Step event.
@@ -81,4 +101,31 @@ lhc_move(xVel, yVel, [line = false], [precise = false]);
 
 # lhc_remove
 
-Removes a previously set collision 
+Removes the current collision event for the specified Interface.
+
+**Syntax:**
+```gml
+lhc_remove(interface);
+```
+Returns: N/A
+
+| Argument | Type | Description |
+| :--- | :---| :--- |
+| interface | String | The Interface to target. |
+
+---
+
+# lhc_replace
+
+Replaces the current collision event for the specified Interface.
+
+**Syntax:**
+```gml
+lhc_replace(interface, function);
+```
+Returns: N/A
+
+| Argument | Type | Description |
+| :--- | :---| :--- |
+| interface | String | The Interface to target. |
+| function | Method Variable | The function to run on collision. |
