@@ -96,6 +96,20 @@ lhc_add_offset_y(y);
 
 ---
 
+# lhc_check_static
+
+Performs directionless Interface-based collision for the calling instance at its current position.
+
+Note that this function should only be called in objects that do not use [lhc_move](https://github.com/Lojemiru/Loj-Hadron-Collider/wiki/Object-Level-Functions#lhc_move) but need to run Interface-based collisions, as [lhc_move](https://github.com/Lojemiru/Loj-Hadron-Collider/wiki/Object-Level-Functions#lhc_move) will perform a static check if it is called with both an xVel and yVel of 0.
+
+**Syntax:**
+```gml
+lhc_check_static();
+```
+**Returns:** N/A
+
+---
+
 # lhc_cleanup
 
 Cleans up memory reserved by the Loj Hadron Collider for the calling Instance. Should be used in the Cleanup event; failing to do so **will** result in memory leaks.
