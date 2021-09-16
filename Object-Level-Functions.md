@@ -12,7 +12,7 @@ Also provided are getters, setters, and adders for the Loj Hadron Collider's sub
 
 # lhc_activate
 
-Activates the Loj Hadron Collider system for the calling instance. Should be used in a Create event.
+Activates the Loj Hadron Collider system for the calling instance. Must be called before any other LHC functions can be safely run. Should be used in a Create event.
 
 **Syntax:**
 ```gml
