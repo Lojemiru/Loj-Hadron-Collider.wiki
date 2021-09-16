@@ -9,7 +9,7 @@ These functions are only for use in collision event functions. They will result 
 Returns the current colliding instance.
 
 **Syntax:**
-```
+```gml
 lhc_colliding();
 ```
 **Returns:** Real (either an instance ID value or the keyword **noone**)
@@ -28,7 +28,7 @@ lhc_add("IPlayer", function() {
 Returns whether or not the current collision is occurring on the bottom of this instance.
 
 **Syntax:**
-```
+```gml
 lhc_collision_down();
 ```
 **Returns:** Boolean
@@ -50,7 +50,7 @@ lhc_add("ISolid", function() {
 Returns whether or not the current collision is occurring on the left or right of this instance.
 
 **Syntax:**
-```
+```gml
 lhc_collision_horizontal();
 ```
 **Returns:** Boolean
@@ -72,7 +72,7 @@ lhc_add("ISolid", function() {
 Returns whether or not the current collision is occurring on the left of this instance.
 
 **Syntax:**
-```
+```gml
 lhc_collision_left();
 ```
 **Returns:** Boolean
@@ -94,7 +94,7 @@ lhc_add("ISolid", function() {
 Returns whether or not the current collision is occurring on the right of this instance.
 
 **Syntax:**
-```
+```gml
 lhc_collision_right();
 ```
 **Returns:** Boolean
@@ -111,12 +111,33 @@ lhc_add("ISolid", function() {
 
 ---
 
+# lhc_collision_static
+
+Returns whether or not the current collision is occurring as a static collision (i.e. directionless/detected while not moving).
+
+**Syntax:**
+```gml
+lhc_collision_static();
+```
+**Returns:** Boolean
+
+**Example:**
+```gml
+lhc_add("ISolid", function() {
+    if (lhc_collision_static()) {
+        // Pretend there's code here to move the object out of the solid or something
+    }
+});
+```
+
+---
+
 # lhc_collision_up
 
 Returns whether or not the current collision is occurring on the top of this instance.
 
 **Syntax:**
-```
+```gml
 lhc_collision_up();
 ```
 **Returns:** Boolean
@@ -138,7 +159,7 @@ lhc_add("ISolid", function() {
 Returns whether or not the current collision is occurring on the top or bottom of this instance.
 
 **Syntax:**
-```
+```gml
 lhc_collision_vertical();
 ```
 **Returns:** Boolean
