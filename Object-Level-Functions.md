@@ -148,7 +148,9 @@ lhc_get_offset_y();
 
 # lhc_inherit_interface
 
-Inherits the function names of the given Interface. If you define function names for an Interface with [lhc_create_interface](https://github.com/Lojemiru/Loj-Hadron-Collider/wiki/Interfaces#lhc_create_interface), you should use this in the Create event of all objects assigned to that Interface to ensure compliance with expected function names.
+Inherits the function names of the given Interface.
+
+If you define function names for an Interface with [lhc_create_interface](https://github.com/Lojemiru/Loj-Hadron-Collider/wiki/Interfaces#lhc_create_interface), you should use this in the Create event of all objects assigned to that Interface to ensure compliance with expected function names. You also can and should use this to make child objects inherit their parents' Interfaces.
 
 **Syntax:**
 ```gml
