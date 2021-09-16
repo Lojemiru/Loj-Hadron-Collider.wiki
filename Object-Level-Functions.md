@@ -166,6 +166,8 @@ lhc_inherit_interface(interface);
 
 Performs pixel-perfect movement and Interface-based collision for the calling instance. Should generally be used at the end of a Step event or in an End Step event.
 
+Note: passing in both an xVel and yVel that do not result in movement during a step (i.e. value of 0 or while waiting for a value between 0 and 1 to accumulate enough to result in movement) will result in a call to [lhc_check_static](https://github.com/Lojemiru/Loj-Hadron-Collider/wiki/Object-Level-Functions#lhc_check_static), so there's no need for messy else-if statements to run a static check when your object isn't moving :)
+
 **Syntax:**
 ```gml
 lhc_move(xVel, yVel, [line = false], [precise = false]);
