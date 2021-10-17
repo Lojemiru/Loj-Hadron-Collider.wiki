@@ -176,52 +176,6 @@ lhc_add("ISolid", function() {
 
 ---
 
-# lhc_get_vel_x
-
-Returns the integer-rounded x-axis velocity for this movement step.
-
-**Syntax:**
-```gml
-lhc_get_vel_x();
-```
-**Returns:** Integer
-
-**Example:**
-```gml
-lhc_add("ISolid", function() {
-    if (lhc_collision_horizontal()) {
-        lhc_stop_x();
-        x -= lhc_get_vel_x();
-        xVel = -xVel;
-    }
-});
-```
-
----
-
-# lhc_get_vel_y
-
-Returns the integer-rounded y-axis velocity for this movement step.
-
-**Syntax:**
-```gml
-lhc_get_vel_y();
-```
-**Returns:** Integer
-
-**Example:**
-```gml
-lhc_add("ISolid", function() {
-    if (lhc_collision_vertical()) {
-        lhc_stop_y();
-        y -= lhc_get_vel_y();
-        yVel = -yVel;
-    }
-});
-```
-
----
-
 # lhc_stop
 
 Stops all further movement during this step. Worth noting is that this function does **not** control your input velocity variables for `lhc_move`; you must define their values yourself.
