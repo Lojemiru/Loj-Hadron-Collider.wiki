@@ -146,6 +146,52 @@ lhc_get_offset_y();
 
 ---
 
+# lhc_get_vel_x
+
+Returns the integer-rounded x-axis velocity for the previous movement step (current step if run in a collision event).
+
+**Syntax:**
+```gml
+lhc_get_vel_x();
+```
+**Returns:** Integer
+
+**Example:**
+```gml
+lhc_add("ISolid", function() {
+    if (lhc_collision_horizontal()) {
+        lhc_stop_x();
+        x -= lhc_get_vel_x();
+        xVel = -xVel;
+    }
+});
+```
+
+---
+
+# lhc_get_vel_y
+
+Returns the integer-rounded y-axis velocity for the previous movement step (current step if run in a collision event).
+
+**Syntax:**
+```gml
+lhc_get_vel_y();
+```
+**Returns:** Integer
+
+**Example:**
+```gml
+lhc_add("ISolid", function() {
+    if (lhc_collision_vertical()) {
+        lhc_stop_y();
+        y -= lhc_get_vel_y();
+        yVel = -yVel;
+    }
+});
+```
+
+---
+
 # lhc_inherit_interface
 
 Inherits the function names of the given Interface.
