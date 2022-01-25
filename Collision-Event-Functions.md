@@ -1,6 +1,6 @@
 Collision Event functions provide a robust toolset for behavior on collisions, allowing for simple detection of collision variables and easily controllable stopping behavior.
 
-These functions are only for use in collision event functions. They will result in undefined behavior if called outside of a collision event!
+These functions are only for use in LHC collision event functions, as defined by [lhc_add()](https://github.com/Lojemiru/Loj-Hadron-Collider/wiki/Object-Level-Functions#lhc_add). They will result in undefined behavior if called outside of a collision event!
 
 ---
 
